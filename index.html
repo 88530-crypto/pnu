@@ -1,0 +1,344 @@
+import React, { useState } from 'react';
+import { 
+  Calendar, Heart, AlertCircle, GraduationCap, Users, Lightbulb, 
+  Coffee, BookOpen, Star, Sun, Target, Rocket, Compass, 
+  Anchor, Shield, Smile, Zap, RefreshCw, Flag, Award, CheckCircle2
+} from 'lucide-react';
+
+const App = () => {
+  const [activeTab, setActiveTab] = useState('monthly');
+
+  const monthlyData = [
+    {
+      month: "3월",
+      title: "시작의 온도와 관계의 기초",
+      icon: <Users className="w-6 h-6" />,
+      why: "낯선 환경에서 학생들이 가장 예민한 시기입니다. 학급 운영의 기틀을 잡고 긍정적인 관계 맺기를 유도해야 합니다.",
+      mainQuote: "우리 반의 첫 인상은 '인사'입니다. 서로의 이름을 불러주는 것부터 시작합시다.",
+      variations: [
+        "완벽한 시작보다 지속 가능한 습관이 중요합니다.",
+        "틀려도 괜찮은 교실을 우리 함께 만들어가요.",
+        "여러분의 1년 뒤 모습은 오늘 첫걸음에 달려 있습니다."
+      ],
+      color: "border-pink-500",
+      bgColor: "bg-pink-50",
+      iconBg: "bg-pink-100",
+      textColor: "text-pink-700"
+    },
+    {
+      month: "4월",
+      title: "성장통을 이겨내는 끈기",
+      icon: <BookOpen className="w-6 h-6" />,
+      why: "첫 중간고사를 치르며 자신의 한계를 마주하는 시기입니다. 결과에 매몰되지 않도록 격려가 필요합니다.",
+      mainQuote: "성적은 숫자에 불과하지만, 시험을 준비하며 쏟은 몰입은 여러분의 실력이 됩니다.",
+      variations: [
+        "포기하지 않고 끝까지 문제를 읽는 것이 공부의 시작입니다.",
+        "오답 노트는 여러분의 약점을 강점으로 바꾸는 마법 지도입니다.",
+        "잠시 멈춰도 괜찮습니다. 다만 방향만은 잃지 마세요."
+      ],
+      color: "border-emerald-500",
+      bgColor: "bg-emerald-50",
+      iconBg: "bg-emerald-100",
+      textColor: "text-emerald-700"
+    },
+    {
+      month: "5월",
+      title: "함께 가는 즐거움과 예의",
+      icon: <Heart className="w-6 h-6" />,
+      why: "체육대회, 현장학습 등 행사가 많아 질서가 흐트러지기 쉽습니다. 협력과 타인에 대한 배려를 강조합니다.",
+      mainQuote: "가장 가까운 사이일수록 예의를 지키는 것이 진정한 우정의 증거입니다.",
+      variations: [
+        "혼자 가면 빨리 가지만, 함께 가면 멀리 갑니다.",
+        "우리 반의 승리보다 중요한 것은 서로를 챙기는 마음입니다.",
+        "부모님께 드리는 문자 한 통이 여러분의 품격을 보여줍니다."
+      ],
+      color: "border-red-500",
+      bgColor: "bg-red-50",
+      iconBg: "bg-red-100",
+      textColor: "text-red-700"
+    },
+    {
+      month: "6월",
+      title: "내면의 엔진을 가동할 때",
+      icon: <Zap className="w-6 h-6" />,
+      why: "기온이 오르며 무기력증이 찾아오기 쉽습니다. 자기 주도성을 회복하고 기말고사를 대비해야 합니다.",
+      mainQuote: "더위에 지치는 것은 당연합니다. 하지만 오늘을 견디는 자만이 내일의 주인공이 됩니다.",
+      variations: [
+        "여러분의 잠재력은 아직 10%도 나오지 않았습니다.",
+        "남의 시선이 아닌, 자신의 어제와 오늘을 비교하세요.",
+        "지금의 땀방울이 시원한 미래를 약속할 것입니다."
+      ],
+      color: "border-blue-500",
+      bgColor: "bg-blue-50",
+      iconBg: "bg-blue-100",
+      textColor: "text-blue-700"
+    },
+    {
+      month: "7월",
+      title: "성찰의 시간과 도약의 준비",
+      icon: <RefreshCw className="w-6 h-6" />,
+      why: "한 학기를 마무리하며 해이해진 마음을 다잡고, 방학을 유의미하게 보낼 수 있도록 지도합니다.",
+      mainQuote: "진정한 마무리는 끝내는 것이 아니라, 다음을 위해 정리하는 것입니다.",
+      variations: [
+        "1학기 동안 성장한 나 자신에게 고생했다고 말해줍시다.",
+        "방학은 쉬는 시간이 아니라, 나를 재충전하는 시간입니다.",
+        "부족했던 과목을 보충할 수 있는 절호의 기회를 놓치지 마세요."
+      ],
+      color: "border-cyan-500",
+      bgColor: "bg-cyan-50",
+      iconBg: "bg-cyan-100",
+      textColor: "text-cyan-700"
+    },
+    {
+      month: "8월",
+      title: "새로운 학기, 다시 세우는 결심",
+      icon: <Rocket className="w-6 h-6" />,
+      why: "개학 직후 흐트러진 생활 리듬을 복구하고 2학기 분위기를 빠르게 조성해야 합니다.",
+      mainQuote: "어제의 실수는 잊으세요. 오늘부터 다시 시작하는 마음이 중요합니다.",
+      variations: [
+        "아침 10분의 명상이 여러분의 하루를 바꿉니다.",
+        "2학기는 결과가 아닌 과정을 증명하는 시간입니다.",
+        "무너진 계획표를 다시 세우는 용기가 필요할 때입니다."
+      ],
+      color: "border-orange-500",
+      bgColor: "bg-orange-50",
+      iconBg: "bg-orange-100",
+      textColor: "text-orange-700"
+    },
+    {
+      month: "9월",
+      title: "집중력의 극대화와 평정심",
+      icon: <Target className="w-6 h-6" />,
+      why: "입시 상담과 수시 전형 등으로 어수선해지기 쉽습니다. 평정심 유지를 강조합니다.",
+      mainQuote: "파도는 흔들려도 바다 깊은 곳은 평온합니다. 여러분의 중심을 지키세요.",
+      variations: [
+        "남들의 결과에 일희일비하지 말고 내 페이스를 유지합시다.",
+        "가장 확실한 전략은 오늘 주어진 학습을 완수하는 것입니다.",
+        "조급함은 실수의 원인이고, 침착함은 승리의 비결입니다."
+      ],
+      color: "border-indigo-500",
+      bgColor: "bg-indigo-50",
+      iconBg: "bg-indigo-100",
+      textColor: "text-indigo-700"
+    },
+    {
+      month: "10월",
+      title: "결실의 계절, 내면의 성숙",
+      icon: <Compass className="w-6 h-6" />,
+      why: "가을의 정취와 함께 독서 및 사색을 통해 인문학적 소양을 기르도록 독려합니다.",
+      mainQuote: "지식은 책에서 얻지만, 지혜는 스스로 생각하는 시간에서 나옵니다.",
+      variations: [
+        "깊이 있는 독서 한 권이 백 마디 훈화보다 나을 때가 있습니다.",
+        "여러분의 생각이 깊어질수록 말의 품격도 올라갑니다.",
+        "사소한 배려가 큰 감동을 만드는 계절입니다."
+      ],
+      color: "border-amber-600",
+      bgColor: "bg-amber-50",
+      iconBg: "bg-amber-100",
+      textColor: "text-amber-800"
+    },
+    {
+      month: "11월",
+      title: "마지막 한 걸음의 미학",
+      icon: <Anchor className="w-6 h-6" />,
+      why: "수능 및 기말고사를 앞두고 한계에 다다른 학생들에게 끈기와 회복탄력성을 강조합니다.",
+      mainQuote: "가장 어두운 시간은 해가 뜨기 바로 직전입니다. 조금만 더 버팁시다.",
+      variations: [
+        "마지막 1도씨의 차이가 물을 끓게 만듭니다.",
+        "지금 흘리는 땀방울은 절대 여러분을 배신하지 않습니다.",
+        "끝까지 앉아있는 엉덩이의 힘이 기적을 만듭니다."
+      ],
+      color: "border-slate-500",
+      bgColor: "bg-slate-50",
+      iconBg: "bg-slate-200",
+      textColor: "text-slate-700"
+    },
+    {
+      month: "12월",
+      title: "감사의 마무리와 새로운 도약",
+      icon: <Star className="w-6 h-6" />,
+      why: "학년을 마치며 성취감을 확인하고, 친구 및 선생님과 아름다운 이별을 준비합니다.",
+      mainQuote: "함께였기에 가능했던 1년입니다. 서로에게 박수를 보냅시다.",
+      variations: [
+        "어떤 결과든 여러분은 그 자체로 소중하고 빛나는 존재입니다.",
+        "더 넓은 세상으로 나가는 여러분의 앞날을 응원합니다.",
+        "고생했습니다. 그리고 고맙습니다."
+      ],
+      color: "border-violet-500",
+      bgColor: "bg-violet-50",
+      iconBg: "bg-violet-100",
+      textColor: "text-violet-700"
+    }
+  ];
+
+  const situationalData = [
+    {
+      situation: "학급 분위기 정돈",
+      title: "정적의 가치",
+      icon: <Coffee className="w-5 h-5" />,
+      message: "말이 많아질수록 생각의 깊이는 얕아집니다. 가끔은 침묵 속에서 나 자신과 대화해 보세요.",
+      action: "눈 감고 30초 숨 고르기"
+    },
+    {
+      situation: "갈등 발생 시",
+      title: "다름의 미학",
+      icon: <AlertCircle className="w-5 h-5" />,
+      message: "서로 다른 조각이 모여 하나의 퍼즐이 완성됩니다. 맞지 않는 조각을 깎아내지 마세요.",
+      action: "상대방의 입장 한 문장으로 말하기"
+    },
+    {
+      situation: "자존감 하락",
+      title: "나만의 계절",
+      icon: <Lightbulb className="w-5 h-5" />,
+      message: "개나리는 봄에, 국화는 가을에 핍니다. 당신의 계절이 아직 오지 않았을 뿐입니다.",
+      action: "어제보다 나아진 점 한 가지 찾기"
+    },
+    {
+      situation: "청소 상태 불량",
+      title: "머무는 자리의 수준",
+      icon: <Award className="w-5 h-5" />,
+      message: "내가 머무는 공간을 돌보는 것은 나 자신을 사랑하는 법을 배우는 첫 단계입니다.",
+      action: "자기 주변 3개만 줍기"
+    },
+    {
+      situation: "의욕 상실",
+      title: "작은 성공의 힘",
+      icon: <Zap className="w-5 h-5" />,
+      message: "거창한 목표는 멀어 보이지만, 당장 책상을 정리하는 것은 지금 할 수 있습니다.",
+      action: "5분 집중 활동"
+    }
+  ];
+
+  return (
+    <div className="min-h-screen bg-white text-slate-900 font-sans p-4 md:p-8">
+      {/* Header */}
+      <header className="max-w-6xl mx-auto text-center mb-16">
+        <div className="inline-block p-2 px-6 bg-slate-100 text-slate-600 rounded-full text-xs font-bold mb-6 tracking-widest uppercase">
+          Class Management Resource v3
+        </div>
+        <h1 className="text-4xl md:text-6xl font-black text-slate-900 mb-6 tracking-tight">
+          선생님의 따뜻한 한마디
+        </h1>
+        <p className="text-xl text-slate-500 max-w-3xl mx-auto leading-relaxed">
+          고등학교 1년, 학생들의 마음을 두드리는 월별 훈화 배경과 상황별 멘트를 한눈에 확인하세요.
+        </p>
+      </header>
+
+      {/* Navigation Tabs */}
+      <div className="max-w-4xl mx-auto mb-16 flex justify-center p-1 bg-slate-100 rounded-3xl">
+        <button
+          onClick={() => setActiveTab('monthly')}
+          className={`flex-1 flex items-center justify-center space-x-3 py-4 rounded-2xl font-bold transition-all ${
+            activeTab === 'monthly' ? 'bg-white text-blue-600 shadow-sm' : 'bg-transparent text-slate-500 hover:text-slate-700'
+          }`}
+        >
+          <Calendar className="w-5 h-5" />
+          <span>월별 훈화 가이드</span>
+        </button>
+        <button
+          onClick={() => setActiveTab('situational')}
+          className={`flex-1 flex items-center justify-center space-x-3 py-4 rounded-2xl font-bold transition-all ${
+            activeTab === 'situational' ? 'bg-white text-blue-600 shadow-sm' : 'bg-transparent text-slate-500 hover:text-slate-700'
+          }`}
+        >
+          <Lightbulb className="w-5 h-5" />
+          <span>상황별 처방전</span>
+        </button>
+      </div>
+
+      {/* Main Content */}
+      <div className="max-w-6xl mx-auto">
+        {activeTab === 'monthly' ? (
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
+            {monthlyData.map((item, index) => (
+              <div 
+                key={index} 
+                className={`flex flex-col border-l-8 ${item.color} ${item.bgColor} rounded-r-3xl p-8 shadow-sm transition-transform hover:-translate-y-1`}
+              >
+                {/* Header with Month */}
+                <div className="flex justify-between items-center mb-6">
+                  <div className="flex items-center space-x-3">
+                    <div className={`p-3 ${item.iconBg} ${item.textColor} rounded-2xl`}>
+                      {item.icon}
+                    </div>
+                    <span className={`text-3xl font-black ${item.textColor}`}>{item.month}</span>
+                  </div>
+                  <span className="text-xs font-bold text-slate-400 bg-white/60 px-3 py-1 rounded-full uppercase tracking-tighter italic">Guide for Teachers</span>
+                </div>
+
+                <h3 className="text-2xl font-bold text-slate-800 mb-4">{item.title}</h3>
+                
+                {/* Background Context */}
+                <div className="mb-6">
+                  <h4 className="text-xs font-black text-slate-400 uppercase tracking-widest mb-2 flex items-center">
+                    <InfoIcon className="w-3 h-3 mr-1" /> 훈화 배경
+                  </h4>
+                  <p className="text-slate-600 text-sm leading-relaxed">
+                    {item.why}
+                  </p>
+                </div>
+
+                {/* Main Quote Box */}
+                <div className="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 mb-6">
+                  <h4 className="text-xs font-black text-blue-500 uppercase tracking-widest mb-3">핵심 훈화 멘트</h4>
+                  <p className="text-lg font-bold text-slate-800 italic leading-snug">
+                    "{item.mainQuote}"
+                  </p>
+                </div>
+
+                {/* Variation List */}
+                <div className="space-y-3">
+                  <h4 className="text-xs font-black text-slate-400 uppercase tracking-widest mb-1">상황별 추가 멘트</h4>
+                  {item.variations.map((v, i) => (
+                    <div key={i} className="flex items-start space-x-2 text-sm text-slate-500">
+                      <CheckCircle2 className="w-4 h-4 mt-0.5 text-slate-300 flex-shrink-0" />
+                      <span>{v}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {situationalData.map((item, index) => (
+              <div key={index} className="bg-slate-50 border border-slate-200 rounded-3xl p-8 hover:bg-white hover:shadow-2xl hover:border-transparent transition-all group">
+                <div className="bg-white p-4 rounded-2xl shadow-sm text-blue-600 w-fit mb-6 group-hover:scale-110 transition-transform">
+                  {item.icon}
+                </div>
+                <span className="text-xs font-bold text-blue-500 bg-blue-50 px-2 py-1 rounded uppercase tracking-tighter">{item.situation}</span>
+                <h3 className="text-2xl font-bold text-slate-800 mt-2 mb-4">{item.title}</h3>
+                <p className="text-slate-600 italic leading-relaxed mb-8">
+                  "{item.message}"
+                </p>
+                <div className="pt-6 border-t border-slate-200 flex items-center text-sm font-semibold text-slate-400">
+                  <Zap className="w-4 h-4 mr-2 text-yellow-500" />
+                  추천 활동: {item.action}
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+
+      {/* Simple Footer */}
+      <footer className="max-w-6xl mx-auto mt-32 py-12 border-t border-slate-100 flex flex-col md:flex-row justify-between items-center text-slate-400">
+        <p className="font-medium">© 2024 학급 경영의 든든한 파트너</p>
+        <div className="flex space-x-6 mt-6 md:mt-0">
+          <span className="hover:text-blue-500 cursor-help">#3월_신학기</span>
+          <span className="hover:text-blue-500 cursor-help">#시험기간</span>
+          <span className="hover:text-blue-500 cursor-help">#방학맞이</span>
+        </div>
+      </footer>
+    </div>
+  );
+};
+
+// Simple Info Icon for UI
+const InfoIcon = ({ className }) => (
+  <svg className={className} fill="none" viewBox="0 0 24 24" stroke="currentColor">
+    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+  </svg>
+);
+
+export default App;
